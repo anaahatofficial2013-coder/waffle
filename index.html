@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, intial.scale=1.0">
+        <title>QuizMaster ! Interactive Quiz</title>
+        <style>
+           * {
+            margin : 0;
+            padding: 0;
+            box-sizing: border-box;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                display:flex;
+                justify-content: center;
+                align-items:center;
+                height: 100vh;
+                margin:0;
+            
+            }
+            .quiz-container{
+              width: 100%;
+              max-width: 650px;
+              background: white;
+              padding:35px;
+              border-radius:20px;
+              box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+              animation: appear 0.5s ease;
+
+            }
+             @keyframes appear {
+              from{
+                opacity: 0;
+                transform: translateY(25PX);
+              }
+              to{
+                opacity:1;
+                transform:translateY(0);
+
+              }
+             }
+
+             .header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 25px;
+             }
+
+              .logo {
+                font-size: 23px;
+                font-weight: bold;
+                color: #263b63;
+
+             }
+
+            .box{
+                background:white;
+                padding: 35px;
+                width: 100%;
+                max-width: 650px;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0,0.3);
+            }
+            h2{
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+             .btn {
+                display: block;
+                width:100%;
+                padding:12px;
+                margin:8px 0;
+                border: 2px solid #ddd;
+                background: #fafafa;
+                border-radius: 6px;
+                font-size: 15px;
+                cursor: pointer;
+             }
+
+             .btn:hover {
+                background: #e8f0fe;
+                border-color: #4285f4;
+             }
+
+             .correct {
+                background:#d4edda;
+                border-color: #28a745;
+            }
+            .wrong{
+                background:#f8d7da;
+                border-color:#dc3545;
+            }
+            #feedback{
+                height: 20px;
+                font-weight: bold;
+                color: #555;
+                margin-top:10px;
+            }
+            button{
+                padding: 10px 20px;
+                background: #4285f4;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor:pointer;
+                font-size: 15 px;
+                color:#333
+            }
+            .hidden{
+                display:none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <h2 id="question">Questions</h2>
+            <div id="answers"></div>
+            <div id="feedback"></div>
+            <button id="nextBtn" class="'hidden">Next</button>
+        </div>
+        <script>
+  var questions = [
+    { q: "What does HTML stand for?",
+      a: ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool", "Hyperlinks"],
+      correct: 0 },
+    { q: "Which is used to style a page?",
+      a: ["HTML", "CSS", "SQL", "Python"],
+      correct: 1 },
+    { q: "What does JS stand for?",
+      a: ["Java Source", "JavaScript", "Just Script", "JSON"],
+      correct: 1 },
+    { q: "Which tag makes a link?",
+      a: ["<a>", "<p>", "<h1>", "<img>"],
+      correct: 0 },
+    { q: "Which property changes text color?",
+      a: ["background", "font", "color", "border"],
+      correct: 2 },
+      { q: "Who is widely considered the Father of Artificial Intelligence?",
+      a: ["Alan Turing", "Anaahat Singh", "John MCarthy", "Elon Musk"],
+      correct: 2 },
+      { q: "Which test is used to determine whether a machine can exhibit intelligent behavior equivalent to a human?",
+      a: ["The Lovelace Test", "The Turing Test", "The Winograd Schema", " The Chinese Room Argument"],
+      correct: 1 }
+  ];
+
+  var index = 0;
+  var score = 0;
+
+  var questionEl = document.getElementById("question");
+  var answersEl = document.getElementById("answers");
+  var feedbackEl = document.getElementById("feedback");
+  var nextBtn = document.getElementById("nextBtn");
+
+  function showQuestion() {
+    var item = questions[index];
+    questionEl.textContent = (index + 1) + ". " + item.q;
+    answersEl.innerHTML = "";
+    feedbackEl.textContent = "";
+    nextBtn.classList.add("hidden");
+
+    for (var i = 0; i < item.a.length; i++) {
+      var btn = document.createElement("button");
+      btn.className = "btn";
+      btn.textContent = item.a[i];
+      btn.onclick = function (i) {
+        return function () { checkAnswer(i); };
+      }(i);
+      answersEl.appendChild(btn);
+    }
+  }
+
+  function checkAnswer(i) {
+    var item = questions[index];
+    var buttons = answersEl.children;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].onclick = null;
+      if (j === item.correct) buttons[j].classList.add("correct");
+    }
+
+    if (i === item.correct) {
+      score++;
+      feedbackEl.textContent = "Correct!";
+    } else {
+      buttons[i].classList.add("wrong");
+      feedbackEl.textContent = "Wrong!";
+    }
+
+    nextBtn.classList.remove("hidden");
+  }
+
+  nextBtn.onclick = function () {
+    index++;
+    if (index < questions.length) {
+      showQuestion();
+    } else {
+      questionEl.textContent = "Your score: " + score + " / " + questions.length;
+      answersEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      nextBtn.classList.add("hidden");
+
+    }
+  };
+
+  showQuestion();
+</script>
+<style>
+  body{
+    height :auto;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .box{
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0.3);
+    animation: appear 0.5s ease;
+  }
+  .header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .logo { font-size: 22px; font-weight:bold; color:#263b63}
+  .score-pill{
+    background: #eef2ff;
+    color: #4285f4;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .progress-track{
+    width: 100%;
+    height: 8px;
+    background:#e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4285f4, #764ba2);
+    border-radius:999px;
+    transition: width 0.4s ease;
+    .question-count{
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #8a94a6;
+      margin-bottom: 8px;
+    }
+  }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      margin: 10px 0;
+      border: 2px solid #e4e8ef;
+      background: #fafbfc;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #333;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover:not(:disabled){
+      background: #e8f0fe;
+      border-color: #4285f4;
+      transform: translateX(4px);
+}
+ .btn:disabled{ cursor: default; opacity: 1; color:#333;}
+  .badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: #eef2ff;
+    color: #4285f4;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .correct { background: #d4edda; border-color: #28a745; color: #1e7e34; font-weight: bold;}
+  .correct .badge{ background: #28a745; color: #fff; }
+  .wrong{ background: #f8d7da;border-color: #dc3545; color: #c82333; font-weight: bold;}
+  .wrong .badge { background: #dc3545; color: #fff;}
+  #feedback {height: auto; min-height: 24px}
+  #feedback.correct-text {color:#28a745;}
+  #feedback.wrong-text {color: #dc3545;}
+
+  #nextbtn{
+    padding:12px 28px;
+    background: linear-gradient(135deg,#4285f4, #764ba2);
+    color:#fff;
+    border:none;
+    border-radius: 10px;
+    cursor:pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(66,133,244,0.35);
+    transition: transform 0.15s ease;
+  }
+  #nextbtn:hover {transform:translateY(-2px);}
+  .actions {display:flex; justify-content:flex-end; margin-top:10px;}
+  .result{text-align:center;}
+  .result .emoji{font-size:54px;}
+  .result h2 { font-size: 26px; color: #263b63; margin: 12px 0 6px; }
+  .score-big {font-size: 46px; font-weight: bold; color: #4285f4; margin: 10px 0; }
+  .result p{ color: #6c757d; margin-bottom: 22px;}
+  .restart-btn{
+    padding: 13px 34px;
+    background: linear-gradient(135deg,#4285f4, #764ba2);
+    color: #fff;
+    border: none;
+    border-radius:10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(66,133,244,0.35);
+    transition: transform 0.15s ease;
+  }
+  .restart-btn:hover {transform: translateY(-2px);}
+  @media (max-width: 480px){
+    .box {padding:22px;}
+    h2{ font-size: 18px;}
+    .logo{ font-size: 18px;}
+    .score-big{font-size: 38px;}
+  }
+</style>
+<script>
+  // ---------- FIX the bugs from the top of your file, without editing it ----------
+  var metaTag = document.querySelector('meta[name="viewpoint"]');
+  if (metaTag) {
+    metaTag.name = "viewport";                                        // fixes "viewpoint"
+    metaTag.content = "width=device-width, initial-scale=1.0";        // fixes "intial.scale"
+  }
+
+  nextBtn.className = "hidden";   // fixes class="'hidden" (stray quote)
+
+  var locked = false;
+  var letters = ["A", "B", "C", "D"];
+
+  // ---------- INJECT new HTML into your existing .box ----------
+  var box = document.querySelector(".box");
+
+  box.insertAdjacentHTML("afterbegin",
+    '<div class="header">' +
+      '<div class="logo">🎯 QuizMaster</div>' +
+      '<div class="score-pill">Score: <span id="scoreValue">0</span></div>' +
+    '</div>' +
+    '<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>'
+  );
+
+  questionEl.insertAdjacentHTML("beforebegin",
+    '<div class="question-count" id="questionCount"></div>'
+  );
+
+  // wrap the Next button so it sits on the right
+  var actions = document.createElement("div");
+  actions.className = "actions";
+  box.insertBefore(actions, nextBtn);
+  actions.appendChild(nextBtn);
+
+  // results screen (hidden for now)
+  box.insertAdjacentHTML("beforeend",
+    '<div id="resultArea" class="result hidden">' +
+      '<div class="emoji" id="resultEmoji">🎉</div>' +
+      '<h2 id="resultTitle">Quiz Complete!</h2>' +
+      '<div class="score-big" id="resultScore">0 / 5</div>' +
+      '<p id="resultMsg"></p>' +
+      '<button class="restart-btn" id="restartBtn">↻ Play Again</button>' +
+    '</div>'
+  );
+
+  var scoreValue   = document.getElementById("scoreValue");
+  var progressFill = document.getElementById("progressFill");
+  var questionCount= document.getElementById("questionCount");
+  var resultArea   = document.getElementById("resultArea");
+
+  // ---------- REPLACE the old functions (same names = old ones get overwritten) ----------
+  function showQuestion() {
+    var item = questions[index];          // questions + index come from your script above
+    locked = false;
+
+    questionCount.textContent = "Question " + (index + 1) + " of " + questions.length;
+    progressFill.style.width = (index / questions.length) * 100 + "%";
+
+    questionEl.textContent = (index + 1) + ". " + item.q;
+    answersEl.innerHTML = "";
+    feedbackEl.textContent = "";
+    feedbackEl.className = "";
+    nextBtn.classList.add("hidden");
+
+    for (var i = 0; i < item.a.length; i++) {
+      var btn = document.createElement("button");
+      btn.className = "btn";
+     btn.innerHTML = '<span class="badge">' + letters[i] + '</span>';
+var textSpan = document.createElement("span");
+textSpan.textContent = item.a[i];
+btn.appendChild(textSpan);
+      btn.onclick = function (i) {
+        return function () { checkAnswer(i); };
+      }(i);
+      answersEl.appendChild(btn);
+    }
+  }
+
+  function checkAnswer(i) {
+    if (locked) return;                   // ignore double-clicks
+    locked = true;
+
+    var item = questions[index];
+    var buttons = answersEl.children;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      buttons[j].onclick = null;
+      if (j === item.correct) buttons[j].classList.add("correct");
+    }
+
+    if (i === item.correct) {
+      score++;
+      feedbackEl.textContent = "✓ Correct!";
+      feedbackEl.className = "correct-text";
+    } else {
+      buttons[i].classList.add("wrong");
+      feedbackEl.textContent = "✗ Wrong! The correct answer is highlighted.";
+      feedbackEl.className = "wrong-text";
+    }
+
+    scoreValue.textContent = score;
+    progressFill.style.width = ((index + 1) / questions.length) * 100 + "%";
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = (index === questions.length - 1) ? "See Results →" : "Next →";
+  }
+
+  function showResults() {
+    var percent = Math.round((score / questions.length) * 100);
+    var emoji, title, msg;
+
+    if (percent === 100)     { emoji = "🏆"; title = "Perfect Score!";  msg = "You got every question right. Amazing!"; }
+    else if (percent >= 80)  { emoji = "🎉"; title = "Great Job!";      msg = "You really know your stuff!"; }
+    else if (percent >= 60)  { emoji = "👍"; title = "Good Effort!";    msg = "Solid work — keep practicing!"; }
+    else if (percent >= 40)  { emoji = "🤔"; title = "Not Bad...";      msg = "A little more practice will help."; }
+    else                     { emoji = "📚"; title = "Keep Learning!";  msg = "Try again — you'll improve fast!"; }
+
+    document.getElementById("resultEmoji").textContent = emoji;
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultScore").textContent = score + " / " + questions.length;
+    document.getElementById("resultMsg").textContent = msg + " (" + percent + "%)";
+
+    questionEl.classList.add("hidden");
+    questionCount.classList.add("hidden");
+    answersEl.classList.add("hidden");
+    feedbackEl.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    resultArea.classList.remove("hidden");
+    progressFill.style.width = "100%";
+  }
+
+  function restart() {
+    index = 0;
+    score = 0;
+    scoreValue.textContent = "0";
+    resultArea.classList.add("hidden");
+    questionEl.classList.remove("hidden");
+    questionCount.classList.remove("hidden");
+    answersEl.classList.remove("hidden");
+    feedbackEl.classList.remove("hidden");
+    showQuestion();
+  }
+
+  // ---------- Wire up events (overwrite the old handler) ----------
+  nextBtn.onclick = function () {
+    index++;
+    if (index < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  };
+
+  document.getElementById("restartBtn").onclick = restart;
+
+  // Keyboard: press 1–4 to answer, Enter for next
+  document.onkeydown = function (e) {
+    if (!resultArea.classList.contains("hidden")) return;
+    if (!locked && e.key >= "1" && e.key <= "4") {
+      var b = answersEl.children[Number(e.key) - 1];
+      if (b) b.click();
+    } else if (locked && e.key === "Enter") {
+      nextBtn.click();
+    }
+  };
+
+  showQuestion();   // re-render everything with the new look
+</script>
+  </body>
+  <style>
+    .question-count{
+      font-size: 13px;
+      font-weight:bold;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:#8a94a6;
+      margin-bottom: 8px;
+    }
+    #nextBtn {
+      padding:12px 28px;
+      background:linear-gradient(135deg,#4285f4,#764ba2);
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow:0 6px 16px rgba(66,133,244,0.35);
+      transition: transform 0.15s ease;
+    }
+    #nextBtn:hover{transform: translateY(-2px);}
+    .header-right{ display:flex;  align-items:center;gap:8px;}
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 4px;
+      background:#eef2ff;
+      color:#4285f4;
+      font-weight: bold;
+      font-size:13px;
+      padding: 5px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .chip.hot{background: #fff3e0;color:#ef6c00;}
+    .sound-btn{
+      border:none;
+      background:#eef2ff;
+      border-radius:999px;
+      font-size:14px;
+      padding: 5px 9px;
+      cursor:pointer;
+      transition:transform 0.15s ease;
+    }
+    .sound-btn:hover {transform:scale(1.15);}
+    .timer-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+    .timer-chip{
+      background: #e8f5e9;
+      color: #28a745;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      min-width: 58px;
+      text-align: center;
+    }
+    .timer-chip.danger{background:#dc3545; color:#fff;}
+    .timer-track{
+      flex:1;
+      height:8px;
+      background:#e9ecef;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .timer-fill{
+      height:100%;
+      width:100%;
+      background: linear-gradient(90 deg,#28a745,#ffc107 );
+      border-radius:999px;
+      transition:width 1s linear;
+    }
+    .timer-fill.danger{ background:#dc3545;}
+    .confetti{
+      position:fixed;
+      top: -24px;
+      border-radius: 2px;
+      pointer-events:none;
+      z-index:999;
+      animation:confettiFall linear forwards;
+    }
+      @keyframes confettiFall{
+        to { transform:translateY(110vh) rotate(720deg); opacity:0.5;}
+      }
+      @media(max-width: 480px){
+        .chip{font-size:11px;padding:4x 8px;}
+        .sound-btn{font-size: 12px; padding: 4px 7px;}
+      }
+  </style>
+<script>
+  // ================= GET / CREATE ELEMENTS =================
+  var header      = document.querySelector(".header");
+  var scorePill   = document.querySelector(".score-pill");
+  var questionCnt = document.getElementById("questionCount");
+
+  // build the right side of the header: [streak] [best] [🔊] [score]
+  var headerRight = document.createElement("div");
+  headerRight.className = "header-right";
+  header.appendChild(headerRight);
+  headerRight.appendChild(scorePill);   // moves the score pill inside
+  headerRight.insertAdjacentHTML("beforeend",
+    '<span class="chip" id="streakChip">🔥 0</span>' +
+    '<span class="chip" id="bestChip">🏆 0</span>' +
+    '<button class="sound-btn" id="soundBtn" title="Toggle sound">🔊</button>'
+  );
+
+  // timer row (sits right above the question counter)
+  questionCnt.insertAdjacentHTML("beforebegin",
+    '<div class="timer-row" id="timerRow">' +
+      '<span class="timer-chip" id="timerChip">⏱ 30</span>' +
+      '<div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>' +
+    '</div>'
+  );
+
+  var streakChip = document.getElementById("streakChip");
+  var bestChip   = document.getElementById("bestChip");
+  var soundBtn   = document.getElementById("soundBtn");
+  var timerRow   = document.getElementById("timerRow");
+  var timerChip  = document.getElementById("timerChip");
+  var timerFill  = document.getElementById("timerFill");
+
+  // ================= SETTINGS (saved in your browser) =================
+  var soundOn = localStorage.getItem("quizSound") !== "off";
+  soundBtn.textContent = soundOn ? "🔊" : "🔇";
+
+  var bestScore = Number(localStorage.getItem("quizBest") || 0);
+  bestChip.textContent = "🏆 " + bestScore;
+
+  var streak = 0;
+  var bestStreak = 0;
+  var TIME_LIMIT = 30;          // seconds per question — change this number to make it easier/harder
+  var timeLeft = TIME_LIMIT;
+  var timerId = null;
+
+  // ================= SOUND (no files needed, uses browser beeps) =================
+  var audioCtx = null;
+  function beep(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.value = vol || 0.12;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+  function sndCorrect() { beep(660, 0.12); setTimeout(function(){ beep(880, 0.18); }, 110); }
+  function sndWrong()   { beep(200, 0.3, "square", 0.08); }
+  function sndTick()    { beep(1000, 0.05, "sine", 0.07); }
+  function sndWin()     { [523, 659, 784, 1047].forEach(function(f, i){ setTimeout(function(){ beep(f, 0.2); }, i * 140); }); }
+
+  soundBtn.onclick = function () {
+    soundOn = !soundOn;
+    localStorage.setItem("quizSound", soundOn ? "on" : "off");
+    soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) beep(700, 0.1);
+  };
+
+  // ================= TIMER =================
+  function updateTimerUI() {
+    timerChip.textContent = "⏱ " + timeLeft;
+    timerFill.style.width = (timeLeft / TIME_LIMIT) * 100 + "%";
+    if (timeLeft <= 5) {
+      timerChip.classList.add("danger");
+      timerFill.classList.add("danger");
+    } else {
+      timerChip.classList.remove("danger");
+      timerFill.classList.remove("danger");
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timerId);
+    timeLeft = TIME_LIMIT;
+    updateTimerUI();
+    timerId = setInterval(function () {
+      timeLeft--;
+      if (timeLeft <= 0) { timeUp(); return; }
+      updateTimerUI();
+      if (timeLeft <= 5) sndTick();
+    }, 1000);
+  }
+
+  function timeUp() {
+    if (locked) return;
+    locked = true;
+    clearInterval(timerId);
+
+    var item = questions[index];
+    var buttons = answersEl.children;
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      buttons[j].onclick = null;
+      if (j === item.correct) buttons[j].classList.add("correct");
+    }
+
+    streak = 0;
+    updateStreak();
+    sndWrong();
+
+    feedbackEl.textContent = "⏰ Time's up! The correct answer is highlighted.";
+    feedbackEl.className = "wrong-text";
+    progressFill.style.width = ((index + 1) / questions.length) * 100 + "%";
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = (index === questions.length - 1) ? "See Results →" : "Next →";
+  }
+
+  function updateStreak() {
+    streakChip.textContent = "🔥 " + streak;
+    if (streak >= 3) streakChip.classList.add("hot");
+    else streakChip.classList.remove("hot");
+  }
+
+  // ================= CONFETTI =================
+  function confetti() {
+    var colors = ["#4285f4", "#764ba2", "#28a745", "#ffc107", "#dc3545", "#ff6b6b"];
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.width = (6 + Math.random() * 6) + "px";
+      c.style.height = (10 + Math.random() * 8) + "px";
+      c.style.animationDuration = (2 + Math.random() * 2) + "s";
+      c.style.animationDelay = (Math.random() * 0.4) + "s";
+      document.body.appendChild(c);
+      (function (el) { setTimeout(function () { el.remove(); }, 4500); })(c);
+    }
+  }
+
+  // ================= SHUFFLE (questions appear in random order each game) =================
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  // ================= OVERRIDDEN FUNCTIONS (same names = they replace the old ones) =================
+  function showQuestion() {
+    var item = questions[index];
+    locked = false;
+
+    questionCount.textContent = "Question " + (index + 1) + " of " + questions.length;
+    progressFill.style.width = (index / questions.length) * 100 + "%";
+
+    questionEl.textContent = (index + 1) + ". " + item.q;
+    answersEl.innerHTML = "";
+    feedbackEl.textContent = "";
+    feedbackEl.className = "";
+    nextBtn.classList.add("hidden");
+
+    for (var i = 0; i < item.a.length; i++) {
+      var btn = document.createElement("button");
+      btn.className = "btn";
+      btn.innerHTML = '<span class="badge">' + letters[i] + '</span>';
+      var textSpan = document.createElement("span");
+      textSpan.textContent = item.a[i];
+      btn.appendChild(textSpan);
+      btn.onclick = function (i) {
+        return function () { checkAnswer(i); };
+      }(i);
+      answersEl.appendChild(btn);
+    }
+
+    startTimer();   // FEATURE: countdown begins
+  }
+
+  function checkAnswer(i) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timerId);   // stop the clock
+
+    var item = questions[index];
+    var buttons = answersEl.children;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      buttons[j].onclick = null;
+      if (j === item.correct) buttons[j].classList.add("correct");
+    }
+
+    if (i === item.correct) {
+      score++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      feedbackEl.textContent = "✓ Correct!";
+      feedbackEl.className = "correct-text";
+      sndCorrect();                          // FEATURE: happy sound
+    } else {
+      streak = 0;
+      buttons[i].classList.add("wrong");
+      feedbackEl.textContent = "✗ Wrong! The correct answer is highlighted.";
+      feedbackEl.className = "wrong-text";
+      sndWrong();                            // FEATURE: buzz sound
+    }
+
+    updateStreak();                          // FEATURE: fire emoji counter
+    scoreValue.textContent = score;
+    progressFill.style.width = ((index + 1) / questions.length) * 100 + "%";
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = (index === questions.length - 1) ? "See Results →" : "Next →";
+  }
+
+  function showResults() {
+    clearInterval(timerId);
+
+    var percent = Math.round((score / questions.length) * 100);
+    var emoji, title, msg;
+
+    if (percent === 100)     { emoji = "🏆"; title = "Perfect Score!";  msg = "You got every question right. Amazing!"; }
+    else if (percent >= 80)  { emoji = "🎉"; title = "Great Job!";      msg = "You really know your stuff!"; }
+    else if (percent >= 60)  { emoji = "👍"; title = "Good Effort!";    msg = "Solid work — keep practicing!"; }
+    else if (percent >= 40)  { emoji = "🤔"; title = "Not Bad...";      msg = "A little more practice will help."; }
+    else                     { emoji = "📚"; title = "Keep Learning!";  msg = "Try again — you'll improve fast!"; }
+
+    // FEATURE: save high score permanently
+    if (score > bestScore) {
+      bestScore = score;
+      localStorage.setItem("quizBest", bestScore);
+      bestChip.textContent = "🏆 " + bestScore;
+      msg += " NEW BEST!";
+    }
+
+    document.getElementById("resultEmoji").textContent = emoji;
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultScore").textContent = score + " / " + questions.length;
+    document.getElementById("resultMsg").textContent =
+      msg + " (" + percent + "%)  •  Best streak: 🔥" + bestStreak;
+
+    questionEl.classList.add("hidden");
+    questionCount.classList.add("hidden");
+    timerRow.classList.add("hidden");       // hide the clock on the results screen
+    answersEl.classList.add("hidden");
+    feedbackEl.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    resultArea.classList.remove("hidden");
+    progressFill.style.width = "100%";
+
+    if (percent >= 60) { confetti(); sndWin(); }   // FEATURE: party time!
+  }
+
+  function restart() {
+    index = 0;
+    score = 0;
+    streak = 0;
+    bestStreak = 0;
+    scoreValue.textContent = "0";
+    updateStreak();
+    shuffle(questions);                     // FEATURE: new order every game
+    resultArea.classList.add("hidden");
+    questionEl.classList.remove("hidden");
+    questionCount.classList.remove("hidden");
+    timerRow.classList.remove("hidden");
+    answersEl.classList.remove("hidden");
+    feedbackEl.classList.remove("hidden");
+    showQuestion();
+  }
+
+  // ================= EVENTS =================
+  nextBtn.onclick = function () {
+    index++;
+    if (index < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  };
+
+  document.getElementById("restartBtn").onclick = restart;
+
+  document.onkeydown = function (e) {
+    if (!resultArea.classList.contains("hidden")) return;
+    if (!locked && e.key >= "1" && e.key <= "4") {
+      var b = answersEl.children[Number(e.key) - 1];
+      if (b) b.click();
+    } else if (locked && e.key === "Enter") {
+      nextBtn.click();
+    }
+  };
+
+  showQuestion();   // start everything fresh
+</script>
+</html>
